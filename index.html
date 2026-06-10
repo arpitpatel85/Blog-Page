@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Blank Page — Blog</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="inner">
+    <a href="#" class="site-logo">The Blank<span>.</span>Page</a>
+    <div class="nav-actions">
+      <button class="btn-search" id="toggleSearch" title="Search"><i class="bi bi-search"></i></button>
+      <button class="btn-write" id="openWrite">+ New Post</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+  <div>
+    <div class="hero-eyebrow">// est. today</div>
+    <h1 class="hero-headline">Write.<br>Publish.<br>Be read.</h1>
+    <p class="hero-sub">Your personal space for ideas. No algorithm, no noise — just words that matter.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num" id="statPosts">0</div>
+        <div class="stat-label">Posts</div>
+      </div>
+      <div>
+        <div class="stat-num" id="statCats">0</div>
+        <div class="stat-label">Topics</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="hero-featured-label">// featured post</div>
+    <div class="hero-featured-card" id="heroFeatured">
+      <div style="opacity:.5; font-size:.85rem;">Write your first post to see it featured here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-filter="All">All</button>
+  <div class="search-wrap" id="searchWrap">
+    <i class="bi bi-search search-icon"></i>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search posts…"/>
+  </div>
+</div>
+
+<!-- POSTS GRID -->
+<section class="posts-section">
+  <div class="section-title">// POSTS</div>
+  <div class="posts-grid" id="postsGrid">
+    <div class="no-posts">
+      <i class="bi bi-pencil-square"></i>
+      Nothing here yet — click <strong>+ New Post</strong> to get started.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  Built with <strong>The Blank Page</strong> · All posts saved locally in your browser.
+</footer>
+
+<!-- TOAST SHELF -->
+<div class="toast-shelf" id="toastShelf"></div>
+
+<!-- ══ WRITE MODAL ══ -->
+<div class="modal-overlay" id="writeModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">New Post</h3>
+      <button class="modal-close" id="closeWrite">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="mb-3">
+        <label class="form-label">Title *</label>
+        <input type="text" class="form-control" id="postTitle" placeholder="What's your post about?" maxlength="100"/>
+        <div class="char-count"><span id="titleCount">0</span>/100</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="postCategory">
+          <option value="General">General</option>
+          <option value="Tech">Tech</option>
+          <option value="Life">Life</option>
+          <option value="Travel">Travel</option>
+          <option value="Food">Food</option>
+          <option value="Design">Design</option>
+          <option value="Opinion">Opinion</option>
+          <option value="Story">Story</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Cover Icon</label>
+        <div class="emoji-picker" id="emojiPicker">
+          <button class="emoji-btn selected" data-emoji="✍️">✍️</button>
+          <button class="emoji-btn" data-emoji="💡">💡</button>
+          <button class="emoji-btn" data-emoji="🌍">🌍</button>
+          <button class="emoji-btn" data-emoji="🍜">🍜</button>
+          <button class="emoji-btn" data-emoji="🎨">🎨</button>
+          <button class="emoji-btn" data-emoji="📸">📸</button>
+          <button class="emoji-btn" data-emoji="🎵">🎵</button>
+          <button class="emoji-btn" data-emoji="🚀">🚀</button>
+          <button class="emoji-btn" data-emoji="🌿">🌿</button>
+          <button class="emoji-btn" data-emoji="📚">📚</button>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Content *</label>
+        <textarea class="form-control" id="postContent" placeholder="Start writing…" maxlength="5000"></textarea>
+        <div class="char-count"><span id="contentCount">0</span>/5000</div>
+      </div>
+      <div class="row g-2 mt-1">
+        <div class="col-6"><button class="btn-cancel" id="cancelWrite">Cancel</button></div>
+        <div class="col-6"><button class="btn-publish" id="publishPost">Publish Post</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ READ MODAL ══ -->
+<div class="modal-overlay read-modal" id="readModal">
+  <div class="modal-box">
+    <div class="read-cover" id="readCover"></div>
+    <div class="modal-body">
+      <span class="read-tag" id="readTag"></span>
+      <h2 class="read-title" id="readTitle"></h2>
+      <div class="read-meta" id="readMeta"></div>
+      <div class="read-body" id="readBody"></div>
+    </div>
+    <div style="padding: 0 28px 28px;">
+      <button class="btn-cancel" id="closeRead">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
